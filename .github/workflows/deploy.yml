@@ -1,6 +1,6 @@
 name: CI & Deploy
 
-# develop -> staging (leen.moisescorchodev.tech)
+# develop -> solo CI (Pint + PHPUnit), sin deploy
 # main    -> production (leenhoney.com)
 on:
   push:
@@ -97,8 +97,9 @@ jobs:
   deploy:
     name: Deploy to ${{ github.ref_name == 'main' && 'production' || 'staging' }}
     needs: test
+    # develop (staging) ya no despliega: sólo main llega al VPS de producción.
     # Un workflow_dispatch desde otra rama corre los tests pero no despliega.
-    if: github.ref_name == 'develop' || github.ref_name == 'main'
+    if: github.ref_name == 'main'
     runs-on: ubuntu-latest
     # Sin `environment:`: crear environments requiere admin sobre el repo y
     # sólo tenemos write. Los secrets viven a nivel repositorio, así que el
